@@ -48,6 +48,11 @@ Każdy `push` na gałąź `main` automatycznie publikuje stronę przez **Netlify
 - ✅ `[wydajność]` Wyciągnięto 10 obrazków z kodu (base64) do folderu `img/` jako WebP — strony z ~0,9–2,1 MB do ~22–37 KB
 - ✅ `[wydajność]` Dodano `width`/`height`, `loading="lazy"` i `fetchpriority="high"` do obrazków
 - ✅ `[infra]` Dodano `.gitignore` (IntelliJ, pliki systemowe)
+- ✅ `[wydajność]` Czcionki Google ładowane asynchronicznie + czcionki zastępcze z dopasowanymi metrykami (mniej CLS)
+- ✅ `[wydajność]` Ponowna kompresja obrazków WebP (łącznie ~100 KB zamiast ~190 KB)
+- ✅ `[dostępność]` Poprawiony kontrast kolorów (zielony, terakota, złoty, niebieski, różowy, przycisk)
+- ✅ `[dostępność]` Poprawiona hierarchia nagłówków (`h3`/`h4`/`h5` → właściwe poziomy)
+- ✅ `[kod]` Logo i podpis wyświetlane w naturalnych proporcjach; hero bez animacji wejścia
 
 ---
 
@@ -67,13 +72,22 @@ Każdy `push` na gałąź `main` automatycznie publikuje stronę przez **Netlify
 - [ ] `[infra]` Dodać `robots.txt` i `sitemap.xml`
 
 ### 🟢 Drobne
-- [ ] `[wydajność]` Usunąć animację `.reveal` z sekcji hero
+- [x] `[wydajność]` Usunąć animację `.reveal` z sekcji hero
 - [ ] `[treść]` Kotwice w linkach stopki (np. `oferta.html#diagnoza-si`)
-- [ ] `[kod]` Poprawić hierarchię nagłówków (`h4`/`h5`)
+- [x] `[kod]` Poprawić hierarchię nagłówków (`h4`/`h5`)
 - [ ] `[kod]` Usunąć nieaktualne komentarze TODO
 
 ---
 
 ## 📊 Wyniki pomiarów
-1. [2026-12-01 20:14:00] — przed optymalizacją obrazków
-* https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/0ibn1yxy6xsxa41g7a8dmq?form_factor=mobile
+1. [Raport z 1 gru 2026, 20:28:41] — przed optymalizacją obrazków
+https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/0ibn1yxy6xsxa41g7a8dmq?form_factor=mobile
+***
+2. [Raport z 1 gru 2026, 20:28:41] — Po optymalizacji obrazków
+https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/c23ymvatghtk09szgp5djw?form_factor=desktop
+***
+3. [Raport z … — uzupełnić] — Po szybkiej rundzie technicznej
+> 📝 Asynchroniczne czcionki z dopasowanymi czcionkami zastępczymi, mocniejsza kompresja WebP (~100 KB zamiast ~190 KB), poprawiony kontrast kolorów, właściwa hierarchia nagłówków oraz logo w naturalnych proporcjach i hero bez animacji wejścia.
+
+(link do raportu)
+***
