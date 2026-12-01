@@ -1,0 +1,14 @@
+# IntelliJ IDEA / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Netlify (lokalne pliki CLI)
+.netlify/
