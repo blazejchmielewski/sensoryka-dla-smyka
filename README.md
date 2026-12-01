@@ -22,6 +22,8 @@ Strona internetowa **Pracowni Integracji Sensorycznej „Sensoryka dla Smyka”*
 | `kontakt.html` | Dane kontaktowe |
 | `polityka-prywatnosci.html` | Polityka prywatności |
 | `img/` | Obrazki strony (WebP) |
+| `favicon.ico`, `icon-192.png`, `apple-touch-icon.png` | Ikony strony |
+| `404.html`, `robots.txt`, `sitemap.xml`, `netlify.toml` | Strona błędu, pliki dla wyszukiwarek, konfiguracja Netlify |
 | `google…html` | Plik weryfikacyjny Google Search Console — **nie usuwać** |
 
 ## 🚀 Wdrażanie
@@ -53,6 +55,19 @@ Każdy `push` na gałąź `main` automatycznie publikuje stronę przez **Netlify
 - ✅ `[dostępność]` Poprawiony kontrast kolorów (zielony, terakota, złoty, niebieski, różowy, przycisk)
 - ✅ `[dostępność]` Poprawiona hierarchia nagłówków (`h3`/`h4`/`h5` → właściwe poziomy)
 - ✅ `[kod]` Logo i podpis wyświetlane w naturalnych proporcjach; hero bez animacji wejścia
+- ✅ `[treść]` Ujednolicono nazwę marki na „Sensoryka dla Smyka” (tytuły, opisy, stopka, polityka prywatności)
+- ✅ `[meta]` Nowe tytuły stron z frazą i lokalizacją
+- ✅ `[meta]` Dodano favicon (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) i `theme-color`
+- ✅ `[lokalne-seo]` Pełny adres w stopce z linkiem do Google Maps
+- ✅ `[treść]` Nowy `<h1>`: „Integracja sensoryczna dla dzieci w Płońsku”
+- ✅ `[lokalne-seo]` Dane strukturalne schema.org (`LocalBusiness` z cennikiem, `WebSite`)
+- ✅ `[lokalne-seo]` Mapa Google na stronie kontaktowej (ładowana po kliknięciu — bez cookies Google na starcie)
+- ✅ `[meta]` `canonical` (krótkie adresy, np. `/oferta`), Open Graph i grafika `img/og-image.jpg` (1200×630)
+- ✅ `[infra]` `robots.txt`, `sitemap.xml`, `404.html`
+- ✅ `[infra]` `netlify.toml`: nagłówki bezpieczeństwa (CSP, HSTS, COOP itd.) i cache obrazków (30 dni)
+- ✅ `[treść]` Kotwice w ofercie (`#diagnostyka`, `#terapia`, `#konsultacje`), linki w stopce i w treści strony głównej
+- ✅ `[wydajność]` `srcset` (480/680/835 px) i `preload` zdjęcia sali; więcej czcionek zastępczych (Linux/Android)
+- ✅ `[kod]` Usunięte komentarze TODO, dodane brakujące `</body>`
 
 ---
 
@@ -60,22 +75,22 @@ Każdy `push` na gałąź `main` automatycznie publikuje stronę przez **Netlify
 
 ### 🔴 Wysoki priorytet
 - [x] `[wydajność]` Wyciągnąć obrazki z kodu (base64) do osobnych plików WebP
-- [ ] `[lokalne-seo]` Dodać pełny adres pracowni (ulica, numer, godziny otwarcia)
-- [ ] `[lokalne-seo]` Dodać dane strukturalne schema.org (`LocalBusiness`)
-- [ ] `[treść]` Ujednolicić nazwę: „Sensoryka dla Smyka” vs „Sensoryka Płońsk”
-- [ ] `[treść]` Dodać frazę i lokalizację do nagłówka `<h1>`
+- [x] `[lokalne-seo]` Dodać pełny adres pracowni (ulica, numer, godziny otwarcia)
+- [x] `[lokalne-seo]` Dodać dane strukturalne schema.org (`LocalBusiness`)
+- [x] `[treść]` Ujednolicić nazwę: „Sensoryka dla Smyka” vs „Sensoryka Płońsk”
+- [x] `[treść]` Dodać frazę i lokalizację do nagłówka `<h1>`
 
 ### 🟡 Średni priorytet
-- [ ] `[meta]` Dodać `canonical` na każdej podstronie
-- [ ] `[meta]` Dodać tagi Open Graph (podgląd linku na Facebooku)
-- [ ] `[meta]` Dodać favicon
-- [ ] `[infra]` Dodać `robots.txt` i `sitemap.xml`
+- [x] `[meta]` Dodać `canonical` na każdej podstronie
+- [x] `[meta]` Dodać tagi Open Graph (podgląd linku na Facebooku)
+- [x] `[meta]` Dodać favicon
+- [x] `[infra]` Dodać `robots.txt` i `sitemap.xml`
 
 ### 🟢 Drobne
 - [x] `[wydajność]` Usunąć animację `.reveal` z sekcji hero
-- [ ] `[treść]` Kotwice w linkach stopki (np. `oferta.html#diagnoza-si`)
+- [x] `[treść]` Kotwice w linkach stopki (np. `oferta.html#diagnoza-si`)
 - [x] `[kod]` Poprawić hierarchię nagłówków (`h4`/`h5`)
-- [ ] `[kod]` Usunąć nieaktualne komentarze TODO
+- [x] `[kod]` Usunąć nieaktualne komentarze TODO
 
 ---
 
@@ -86,8 +101,6 @@ https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/0ibn1yxy6xsxa41g7a8d
 2. [Raport z 1 gru 2026, 20:28:41] — Po optymalizacji obrazków
 https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/c23ymvatghtk09szgp5djw?form_factor=desktop
 ***
-3. [Raport z … — uzupełnić] — Po szybkiej rundzie technicznej
-> 📝 Asynchroniczne czcionki z dopasowanymi czcionkami zastępczymi, mocniejsza kompresja WebP (~100 KB zamiast ~190 KB), poprawiony kontrast kolorów, właściwa hierarchia nagłówków oraz logo w naturalnych proporcjach i hero bez animacji wejścia.
-
-(link do raportu)
+3. [Raport z 1 gru 2026, 21:32:33] — Asynchroniczne czcionki z dopasowanymi czcionkami zastępczymi, mocniejsza kompresja WebP (~100 KB zamiast ~190 KB), poprawiony kontrast kolorów, właściwa hierarchia nagłówków oraz logo w naturalnych proporcjach i hero bez animacji wejścia.
+https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/677x0e8wvhp4tw851nyrsq?form_factor=mobile
 ***
