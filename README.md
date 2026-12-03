@@ -21,6 +21,7 @@ Strona internetowa **Pracowni Integracji Sensorycznej „Sensoryka dla Smyka”*
 | `o-nas.html` | Zespół i sylwetki specjalistek |
 | `kontakt.html` | Dane kontaktowe |
 | `polityka-prywatnosci.html` | Polityka prywatności |
+| `diagnoza-…`, `terapia-…`, `psycholog-dzieciecy.html` | Podstrony usług |
 | `img/` | Obrazki strony (WebP) |
 | `favicon.ico`, `icon-192.png`, `apple-touch-icon.png` | Ikony strony |
 | `404.html`, `robots.txt`, `sitemap.xml`, `netlify.toml` | Strona błędu, pliki dla wyszukiwarek, konfiguracja Netlify |
@@ -69,6 +70,15 @@ Każdy `push` na gałąź `main` automatycznie publikuje stronę przez **Netlify
 - ✅ `[wydajność]` `srcset` (480/680/835 px) i `preload` zdjęcia sali; więcej czcionek zastępczych (Linux/Android)
 - ✅ `[kod]` Usunięte komentarze TODO, dodane brakujące `</body>`
 
+### 2026-12-03
+
+- ✅ `[treść]` 5 podstron usług: diagnoza SI, diagnoza ADOS-2, terapia SI, terapia ręki, psycholog dziecięcy (z danymi `Service`, `BreadcrumbList` i `FAQPage`)
+- ✅ `[treść]` Sekcja FAQ na stronie głównej (8 pytań, dane `FAQPage`)
+- ✅ `[lokalne-seo]` Godziny otwarcia pon.–pt. 14:00–20:00 w stopce, na stronie kontaktowej i w schema.org
+- ✅ `[treść]` Linki z cennika, kafelków usług i stopki do podstron; kotwice do sylwetek zespołu na stronie „O nas”
+- ✅ `[treść]` Poprawiona literówka: „Trening Umiejętności Społecznych”
+- ✅ `[infra]` `sitemap.xml` uzupełniona o nowe podstrony (10 adresów)
+
 ---
 
 ## 🎯 Do zrobienia — SEO
@@ -101,6 +111,17 @@ https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/0ibn1yxy6xsxa41g7a8d
 2. [Raport z 1 gru 2026, 20:28:41] — Po optymalizacji obrazków
 https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/c23ymvatghtk09szgp5djw?form_factor=desktop
 ***
-3. [Raport z 1 gru 2026, 21:32:33] — Asynchroniczne czcionki z dopasowanymi czcionkami zastępczymi, mocniejsza kompresja WebP (~100 KB zamiast ~190 KB), poprawiony kontrast kolorów, właściwa hierarchia nagłówków oraz logo w naturalnych proporcjach i hero bez animacji wejścia.
+3. [Raport z 1 gru 2026, 21:32:33] — Asynchroniczne czcionki z dopasowanymi czcionkami zastępczymi, mocniejsza 
+kompresja WebP (~100 KB zamiast ~190 KB), poprawiony kontrast kolorów, właściwa hierarchia nagłówków oraz logo 
+w naturalnych proporcjach i hero bez animacji wejścia.
 https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/677x0e8wvhp4tw851nyrsq?form_factor=mobile
+***
+4. [Raport z 1 gru 2026, 22:21:03] — Nowy 'h1' i ujednolicona nazwa marki, adres w stopce, schema.org z cennikiem, 
+canonical, Open Graph, favicon, sitemap, robots, strona 404, kotwice w ofercie, mapa po kliknięciu, mniejsze wersje 
+zdjęcia sali z preloadem i nagłówki bezpieczeństwa w netlify.toml.  
+https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/u920ow17yuv33qfaut1665?form_factor=mobile
+***
+
+5. [Raport z 3 gru 2026, 12:36:21] — Dodano wizytówkę Google  
+   https://pagespeed.web.dev/analysis/https-sensorykaplonsk-pl/smceppk6e11n7y1jrwpmxg?form_factor=mobile
 ***

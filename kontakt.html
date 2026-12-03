@@ -49,6 +49,7 @@
   "name": "Płońsk"
  },
  "hasMap": "https://www.google.com/maps/search/?api=1&query=Licealist%C3%B3w+12%2C+09-100+P%C5%82o%C5%84sk",
+ "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "14:00", "closes": "20:00"},
  "priceRange": "130–1300 zł",
  "currenciesAccepted": "PLN",
  "founder": {
@@ -264,6 +265,14 @@
   }
 
   *{box-sizing:border-box;}
+  /* ---------- PASEK PRZEWIJANIA ---------- */
+  html{scrollbar-color:var(--green) var(--cream-deep);}
+  @supports not (scrollbar-color:auto){
+    ::-webkit-scrollbar{width:12px;height:12px;}
+    ::-webkit-scrollbar-track{background:var(--cream-deep);}
+    ::-webkit-scrollbar-thumb{background:var(--green);border-radius:999px;border:3px solid var(--cream-deep);}
+    ::-webkit-scrollbar-thumb:hover{background:var(--green-dark);}
+  }
   html{scroll-behavior:smooth;}
   body{
     margin:0;
@@ -644,6 +653,7 @@
   }
   .footer-col ul{display:flex;flex-direction:column;gap:10px;}
   .footer-col a{font-size:14.5px;color:var(--ink-soft);font-weight:700;}
+  .footer-col li.hours{font-size:14.5px;color:var(--ink-soft);font-weight:700;}
   .footer-col a:hover{color:var(--terracotta-dark);}
   .socials{display:flex;gap:12px;margin-top:16px;}
   .socials a{
@@ -762,6 +772,53 @@
   @media (max-width:640px){
     .contact-grid{grid-template-columns:1fr;}
   }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{display:flex;flex-direction:column;gap:12px;}
+  .faq-item{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-soft);}
+  .faq-item summary{list-style:none;cursor:pointer;padding:18px 56px 18px 22px;position:relative;font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-weight:600;font-size:17px;line-height:1.35;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--green-bg);color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1;}
+  .faq-item[open] summary::after{content:"–";background:var(--terracotta-bg);color:var(--terracotta-dark);}
+  .faq-item summary:focus-visible{outline:3px solid var(--blue-dark);outline-offset:3px;border-radius:var(--radius-md);}
+  .faq-answer{padding:0 22px 20px;color:var(--ink-soft);}
+  .faq-answer a{color:var(--terracotta-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+
+  /* ---------- SERVICE PAGES ---------- */
+  .breadcrumbs{font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;}
+  .breadcrumbs ol{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;}
+  .breadcrumbs li+li::before{content:"›";margin-right:6px;opacity:.6;}
+  .breadcrumbs a{font-weight:700;}
+  .breadcrumbs a:hover{color:var(--terracotta-dark);}
+  .svc-section{padding:26px 0 70px;}
+  .svc-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px;}
+  .svc-fact{background:var(--paper);border-radius:var(--radius-md);box-shadow:var(--shadow-soft);padding:18px 20px;border-top:5px solid var(--accent);}
+  .svc-fact .k{display:block;font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;}
+  .svc-fact .v{font-weight:800;font-size:16px;}
+  .svc-fact .v a{color:var(--terracotta-dark);text-decoration:underline;text-underline-offset:3px;}
+  .svc-body{background:var(--paper);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:40px 44px;}
+  .svc-body h2{font-size:clamp(21px,2.2vw,26px);margin:30px 0 12px;}
+  .svc-body h2:first-child{margin-top:0;}
+  .svc-body p{color:var(--ink-soft);margin-bottom:12px;}
+  .svc-body ul,.svc-body ol{margin:0 0 14px;padding-left:22px;color:var(--ink-soft);}
+  .svc-body ul{list-style:disc;}
+  .svc-body li{margin-bottom:6px;}
+  .svc-body li::marker{color:var(--accent);}
+  .svc-body ol.svc-steps{list-style:decimal;}
+  .svc-body strong{color:var(--ink);}
+  .svc-body a{color:var(--terracotta-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+  .svc-alert{background:var(--rose-bg);border-radius:var(--radius-md);padding:16px 18px;margin-top:18px;}
+  .svc-subhead{font-size:clamp(22px,2.4vw,28px);margin:44px 0 16px;text-align:center;}
+  .svc-related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .svc-related a{display:block;background:var(--cream-deep);border-radius:var(--radius-md);padding:18px 20px;font-family:'Baloo 2','Baloo 2 Fallback',sans-serif;font-weight:600;font-size:17px;transition:transform .18s ease;}
+  .svc-related a span{display:block;font-family:'Nunito','Nunito Fallback',sans-serif;font-size:14px;font-weight:600;color:var(--ink-soft);margin-top:2px;}
+  .svc-related a:hover{transform:translateY(-2px);color:var(--terracotta-dark);}
+  .price-name a{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;}
+  .price-name a:hover{color:var(--terracotta-dark);}
+  @media (max-width:760px){
+    .svc-facts,.svc-related{grid-template-columns:1fr;}
+    .svc-body{padding:28px 22px;}
+  }
 </style>
 </head>
 <body>
@@ -855,6 +912,7 @@
           </div>
           <h2>Adres</h2>
           <p style="font-size:16px;">ul. Licealistów 12<br>09-100 Płońsk</p>
+          <p style="font-size:15px;font-weight:600;color:var(--ink-soft);margin-top:6px;">Godziny otwarcia: pon.–pt. 14:00–20:00</p>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Licealist%C3%B3w+12%2C+09-100+P%C5%82o%C5%84sk" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
         </div>
 
@@ -897,9 +955,11 @@
       <div class="footer-col">
         <h2>Oferta</h2>
         <ul>
-          <li><a href="oferta.html#diagnostyka">Diagnoza SI</a></li>
-          <li><a href="oferta.html#terapia">Terapia SI</a></li>
-          <li><a href="oferta.html#konsultacje">Konsultacje</a></li>
+          <li><a href="diagnoza-integracji-sensorycznej.html">Diagnoza SI</a></li>
+          <li><a href="diagnoza-ados-2.html">Diagnoza ADOS-2</a></li>
+          <li><a href="terapia-integracji-sensorycznej.html">Terapia SI</a></li>
+          <li><a href="terapia-reki.html">Terapia ręki</a></li>
+          <li><a href="psycholog-dzieciecy.html">Psycholog dziecięcy</a></li>
         </ul>
       </div>
 
@@ -909,6 +969,7 @@
           <li><a href="tel:+48511227108">+48 511 227 108</a></li>
           <li><a href="mailto:Gabinet.romanowska@gmail.com">Gabinet.romanowska@gmail.com</a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Licealist%C3%B3w+12%2C+09-100+P%C5%82o%C5%84sk" target="_blank" rel="noopener">ul. Licealistów 12<br>09-100 Płońsk</a></li>
+          <li class="hours">Pon.–pt. 14:00–20:00</li>
         </ul>
       </div>
     </div>
